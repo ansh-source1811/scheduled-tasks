@@ -12,6 +12,9 @@ import random
 import smtplib
 import os
 
+my_email="ansh.test77@gmail.com"
+password = "pwmdsftgdrlbvdof"
+
 letters = ["letter_1.txt", "letter_2.txt", "letter_3.txt"]
 today = dt.datetime.now()
 data=ps.read_csv("birthdays.csv")
