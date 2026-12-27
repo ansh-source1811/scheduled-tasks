@@ -6,14 +6,14 @@
 # See the solution video in the 100 Days of Python Course for explainations.
 
 
-from datetime import datetime
-import pandas
+from datetime import dt
+import pandas as ps
 import random
 import smtplib
 import os
 
-my_email="ansh.test77@gmail.com"
-password = "pwmdsftgdrlbvdof"
+my_email = os.environ.get("MY_EMAIL")
+password = os.environ.get("MY_PASSWORD")
 
 letters = ["letter_1.txt", "letter_2.txt", "letter_3.txt"]
 today = dt.datetime.now()
@@ -22,7 +22,7 @@ x = data.to_dict(orient = "records")
 for record in x:
     if today.month == record["month"] and today.day == record["day"]:
 
-        with open(f"letter_templates/{letter}", "w") as letter:
+        with open(f"letter_templates/{letter}", "r") as letter:
             l = letter.read().replace("[NAME]", record["name"])
 
         with smtplib.SMTP("smtp.gmail.com") as connection:
