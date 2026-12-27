@@ -21,14 +21,13 @@ data=ps.read_csv("birthdays.csv")
 x = data.to_dict(orient = "records")
 for record in x:
     if today.month == record["month"] and today.day == record["day"]:
-
+        letter = random.choice(letters)
         with open(f"letter_templates/{letter}", "r") as letter:
             l = letter.read().replace("[NAME]", record["name"])
 
         with smtplib.SMTP("smtp.gmail.com") as connection:
             connection.starttls()
             connection.login(user=my_email,password=password)
-            letter = random.randint(1, 3)
             connection.sendmail(from_addr=my_email,to_addrs=record["email"],
                                 msg="Subject:Happy Birthday!\n\n"
                                     f"{l}")
